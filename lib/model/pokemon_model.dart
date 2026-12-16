@@ -11,3 +11,31 @@ class PokemonModel {
     );
   }
 }
+
+class PokemonListResponse {
+  final int count;
+  final String? next;
+  final String? previous;
+  final List<PokemonModel> results;
+
+  const PokemonListResponse({
+    required this.count,
+    required this.next,
+    required this.previous,
+    required this.results,
+  });
+
+  factory PokemonListResponse.fromJson(Map<String, dynamic> jsonData) {
+    final items = jsonData['results'] as List<dynamic>;
+
+    return PokemonListResponse(
+      count: jsonData['count'] as int,
+      next: jsonData['next'] as String?,
+      previous: jsonData['previous'] as String?,
+      results: [
+        for (final item in items)
+          PokemonModel.fromJson(item as Map<String, dynamic>),
+      ],
+    );
+  }
+}
