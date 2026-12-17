@@ -13,12 +13,15 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: BlocProvider<PokemonListBloc>(
-        create: (_) =>
-            PokemonListBloc(PokemonRepository())
-              ..add(const PokemonListStarted()),
-        child: const PokemonListPage(),
+    return RepositoryProvider<PokemonRepository>(
+      create: (_) => PokemonRepository(),
+      child: MaterialApp(
+        home: BlocProvider<PokemonListBloc>(
+          create: (context) =>
+              PokemonListBloc(RepositoryProvider.of<PokemonRepository>(context))
+                ..add(const PokemonListStarted()),
+          child: const PokemonListPage(),
+        ),
       ),
     );
   }

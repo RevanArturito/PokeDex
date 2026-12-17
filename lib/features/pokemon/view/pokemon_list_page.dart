@@ -1,7 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:pokedex/features/detail/bloc/pokemon_detail_bloc.dart';
+import 'package:pokedex/features/detail/view/pokemon_detail_page.dart';
 
 import '../bloc/pokemon_list_bloc.dart';
+import '../data/pokemon_repository.dart';
 
 class PokemonListPage extends StatelessWidget {
   const PokemonListPage({super.key});
@@ -40,6 +43,19 @@ class PokemonListPage extends StatelessWidget {
               return ListTile(
                 title: Text('Name: ${pokemon.name}'),
                 subtitle: Text('Detail URL: ${pokemon.detailUrl}'),
+                onTap: () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (context) => BlocProvider<PokemonDetailBloc>(
+                        create: (context) => PokemonDetailBloc(
+                          RepositoryProvider.of<PokemonRepository>(context),
+                          pokemon.detailUrl,
+                        )..add(const PokemonDetailStarted()),
+                        child: const PokemonDetailPage(),
+                      ),
+                    ),
+                  );
+                },
               );
             },
           ),
