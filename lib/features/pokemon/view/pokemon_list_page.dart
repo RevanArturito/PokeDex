@@ -1,11 +1,11 @@
-import 'dart:math' as math;
-
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex/components/pokemon_list_item.dart';
 import 'package:pokedex/constants/app_colors.dart';
+import 'package:pokedex/constants/app_text_styles.dart';
 import 'package:pokedex/features/detail/bloc/pokemon_detail_bloc.dart';
 import 'package:pokedex/features/detail/view/pokemon_detail_page.dart';
+import 'package:pokedex/utils/app_layout.dart';
 
 import '../bloc/pokemon_list_bloc.dart';
 import '../data/pokemon_repository.dart';
@@ -15,10 +15,7 @@ class PokemonListPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final horizontalPadding = math.max(
-      24.0,
-      (MediaQuery.sizeOf(context).width - 600) / 2,
-    );
+    final pagePadding = AppLayout.pagePadding(context);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -27,17 +24,9 @@ class PokemonListPage extends StatelessWidget {
         surfaceTintColor: Colors.transparent,
         scrolledUnderElevation: 0,
         centerTitle: false,
-        titleSpacing: horizontalPadding,
+        titleSpacing: pagePadding.left,
         toolbarHeight: 80,
-        title: const Text(
-          'Pokémon',
-          style: TextStyle(
-            color: AppColors.text,
-            fontSize: 32,
-            fontWeight: FontWeight.w700,
-            letterSpacing: -1,
-          ),
-        ),
+        title: const Text('Pokémon', style: AppTextStyles.pageTitle),
       ),
       body: SafeArea(
         top: false,
@@ -55,7 +44,7 @@ class PokemonListPage extends StatelessWidget {
                     const Text(
                       'Gagal memuat daftar Pokémon.',
                       textAlign: TextAlign.center,
-                      style: TextStyle(color: AppColors.muted),
+                      style: AppTextStyles.mutedBody,
                     ),
                     TextButton(
                       style: TextButton.styleFrom(
@@ -76,16 +65,11 @@ class PokemonListPage extends StatelessWidget {
               const Center(
                 child: Text(
                   'Daftar Pokémon kosong.',
-                  style: TextStyle(color: AppColors.muted),
+                  style: AppTextStyles.mutedBody,
                 ),
               ),
             PokemonListLoadSuccess(:final page) => ListView.separated(
-              padding: EdgeInsets.fromLTRB(
-                horizontalPadding,
-                8,
-                horizontalPadding,
-                24,
-              ),
+              padding: pagePadding,
               itemCount: page.results.length,
               separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
