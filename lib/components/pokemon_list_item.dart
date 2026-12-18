@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:pokedex/constants/app_colors.dart';
+import 'package:pokedex/utils/pokemon_formatter.dart';
 
 class PokemonListItem extends StatelessWidget {
   const PokemonListItem({super.key, required this.name, required this.onTap});
@@ -9,12 +10,6 @@ class PokemonListItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final displayName = name
-        .split('-')
-        .where((part) => part.isNotEmpty)
-        .map((part) => '${part[0].toUpperCase()}${part.substring(1)}')
-        .join(' ');
-
     return Material(
       color: AppColors.surface,
       shape: RoundedRectangleBorder(
@@ -27,7 +22,7 @@ class PokemonListItem extends StatelessWidget {
         minTileHeight: 64,
         minVerticalPadding: 16,
         title: Text(
-          displayName,
+          PokemonFormatter.displayName(name),
           style: const TextStyle(
             color: AppColors.text,
             fontSize: 17,
