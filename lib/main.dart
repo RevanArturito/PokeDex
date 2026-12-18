@@ -16,6 +16,7 @@ class MainApp extends StatelessWidget {
     return RepositoryProvider<PokemonRepository>(
       create: (_) => PokemonRepository(),
       child: MaterialApp(
+        debugShowCheckedModeBanner: false,
         home: BlocProvider<PokemonListBloc>(
           create: (context) =>
               PokemonListBloc(RepositoryProvider.of<PokemonRepository>(context))
